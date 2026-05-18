@@ -16,32 +16,15 @@ public class InmuebleService {
         this.repository = repository;
     }
 
-    public Inmueble guardar(Inmueble inmueble) {
-        return repository.save(inmueble);
-    }
-
     public List<Inmueble> listar() {
         return repository.findAll();
     }
 
-    public Inmueble actualizar(Long id, Inmueble datos) {
-
-        Inmueble inmueble =
-                repository.findById(id).orElse(null);
-
-        if (inmueble != null) {
-            inmueble.setNombre(datos.getNombre());
-            inmueble.setDireccion(datos.getDireccion());
-            inmueble.setPrecio(datos.getPrecio());
-            inmueble.setTipo(datos.getTipo());
-
-            return repository.save(inmueble);
-        }
-
-        return null;
+    public Inmueble guardar(Inmueble inmueble) {
+        return repository.save(inmueble);
     }
 
-    public void eliminar(Long id) {
-        repository.deleteById(id);
+    public Inmueble buscarPorId(Long id) {
+        return repository.findById(id).orElse(null);
     }
 }

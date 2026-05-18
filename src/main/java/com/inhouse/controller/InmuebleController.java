@@ -1,21 +1,14 @@
 package com.inhouse.controller;
 
-import java.util.List;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.inhouse.model.Inmueble;
 import com.inhouse.service.InmuebleService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/inmuebles")
+@CrossOrigin("*")
 public class InmuebleController {
 
     private final InmuebleService service;
@@ -24,28 +17,21 @@ public class InmuebleController {
         this.service = service;
     }
 
-    @PostMapping
-    public Inmueble guardar(
-            @RequestBody Inmueble inmueble) {
-
-        return service.guardar(inmueble);
-    }
-
+    // LISTAR TODOS
     @GetMapping
     public List<Inmueble> listar() {
         return service.listar();
     }
 
-    @PutMapping("/{id}")
-    public Inmueble actualizar(
-            @PathVariable Long id,
-            @RequestBody Inmueble inmueble) {
-
-        return service.actualizar(id, inmueble);
+    // GUARDAR
+    @PostMapping
+    public Inmueble guardar(@RequestBody Inmueble inmueble) {
+        return service.guardar(inmueble);
     }
 
-    @DeleteMapping("/{id}")
-    public void eliminar(@PathVariable Long id) {
-        service.eliminar(id);
+    // BUSCAR POR ID
+    @GetMapping("/{id}")
+    public Inmueble buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
     }
 }
